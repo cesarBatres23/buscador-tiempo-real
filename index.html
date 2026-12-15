@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso Global — Buscador en tiempo real</title>
+<meta name="description" content="Prototipo: ciudades, cámaras públicas, clima satelital, noticias positivas y favoritos.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b14;color:#f4f7fb}
+a{color:inherit}.hero{min-height:620px;padding:28px clamp(20px,5vw,72px) 54px;background:linear-gradient(180deg,rgba(4,8,18,.35),rgba(7,11,20,.96) 88%),url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=2000&q=85') center/cover}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:900;letter-spacing:.14em}.brand span{color:#35e0c2}.pill{border:1px solid #ffffff33;background:#ffffff14;backdrop-filter:blur(12px);padding:9px 14px;border-radius:999px;font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d6d;margin-right:7px;box-shadow:0 0 0 0 #ff4d6d88;animation:p 1.8s infinite}@keyframes p{70%{box-shadow:0 0 0 9px transparent}}
+h1{font-size:clamp(44px,7vw,92px);line-height:.96;max-width:900px;margin:92px 0 18px;letter-spacing:-.045em}h1 em{font-style:normal;color:#35e0c2}.lead{font-size:clamp(17px,2vw,22px);color:#dbe7f5;max-width:720px;line-height:1.55}
+.search{margin-top:34px;max-width:900px;display:flex;gap:10px;background:#ffffff12;border:1px solid #ffffff2e;backdrop-filter:blur(18px);padding:10px;border-radius:22px;box-shadow:0 24px 70px #0008}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font-size:18px;padding:12px}.search input::placeholder{color:#c6d3e3}.search button,.chip{border:0;cursor:pointer;font-weight:800}.search button{background:#35e0c2;color:#04231d;border-radius:15px;padding:0 24px;font-size:16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.quick button{background:#0b1424aa;color:#dbe7f5;border:1px solid #ffffff2b;border-radius:999px;padding:8px 12px;cursor:pointer}
+main{padding:8px clamp(20px,5vw,72px) 70px;max-width:1500px;margin:auto}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 24px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{padding:12px 17px;border-radius:999px;background:#121c2e;color:#cbd8e8;border:1px solid #ffffff1c}.chip.active{background:#f4f7fb;color:#0a1220}.count{color:#9fb0c5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}.card{background:#0e1728;border:1px solid #ffffff14;border-radius:26px;overflow:hidden;box-shadow:0 18px 45px #0006;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#35e0c266}.media{position:relative;height:220px;cursor:pointer}.media img{width:100%;height:100%;object-fit:cover;display:block}.badge{position:absolute;left:14px;top:14px;background:#07101ed9;border:1px solid #ffffff2e;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.08em}.fav{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:#07101ed9;color:white;font-size:20px;cursor:pointer}.fav.on{color:#ffd166}.body{padding:20px}.place{color:#35e0c2;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.card h3{font-size:23px;margin:8px 0}.card p{color:#aebdd0;line-height:1.55;margin:0}.meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#dce8f6;font-size:14px}.meta b{color:white}
+.note{margin-top:34px;background:linear-gradient(135deg,#10233b,#0b2c2a);border:1px solid #35e0c244;border-radius:26px;padding:26px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}.note p{color:#b9c9dc;line-height:1.65}.empty{display:none;text-align:center;padding:70px 20px;color:#aebdd0}.empty.show{display:block}
+dialog{border:0;border-radius:28px;padding:0;max-width:min(920px,92vw);background:#0e1728;color:white;overflow:hidden}dialog::backdrop{background:#02050acc;backdrop-filter:blur(8px)}dialog img{width:100%;height:min(52vh,480px);object-fit:cover}.modal{padding:26px}.close{float:right;background:#ffffff18;color:white;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}
+footer{color:#8296ad;text-align:center;padding:0 20px 42px}@media(max-width:700px){.hero{min-height:auto}h1{margin-top:58px}.search{flex-direction:column}.search button{padding:14px}.note{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav><div class="brand">PULSO<span>GLOBAL</span></div><div class="pill"><span class="dot"></span><span id="clock">En vivo</span></div></nav>
+<h1>Explora el mundo, <em>en este momento.</em></h1>
+<p class="lead">Busca por ciudad o país y descubre cámaras públicas, clima satelital y noticias positivas en una sola experiencia.</p>
+<div class="search"><input id="q" type="search" placeholder="Busca una ciudad o país… Ej.: París, México, Japón" aria-label="Buscar por ciudad o país"><button id="go">Buscar</button></div>
+<div class="quick" id="quick"></div>
+</header>
+<main>
+<div class="toolbar"><div class="chips" id="chips"></div><div class="count" id="count"></div></div>
+<section class="grid" id="grid"></section>
+<div class="empty" id="empty"><h2>Sin resultados todavía</h2><p>Prueba con otra ciudad, país o categoría. Si buscas favoritos, marca la estrella de una tarjeta.</p></div>
+<section class="note"><div><h2>Diseñado para mirar el mundo con respeto</h2><p>Este prototipo usa imágenes y datos de demostración. La versión real solo conectaría cámaras públicas autorizadas y fuentes meteorológicas oficiales.</p></div><div><p><strong>✓</strong> Cámaras públicas y paisajes urbanos<br><strong>✓</strong> Clima satelital general<br><strong>✓</strong> Noticias positivas verificables</p><p><strong>✕</strong> Sin cámaras privadas<br><strong>✕</strong> Sin seguimiento de personas</p></div></section>
+</main>
+<footer>Pulso Global · Prototipo para presentación · <span id="year"></span></footer>
+<dialog id="modal"><img id="mimg" alt=""><div class="modal"><button class="close" id="close" aria-label="Cerrar">×</button><div class="place" id="mplace"></div><h2 id="mtitle"></h2><p id="mtext" style="color:#aebdd0;line-height:1.65"></p><p id="mmeta"></p></div></dialog>
+<script>
+const DATA=[
+{id:1,cat:'camaras',label:'📹 Cámara pública',city:'Nueva York',country:'Estados Unidos',title:'Manhattan al caer la tarde',text:'Vista urbana pública de demostración para seguir el pulso de la ciudad.',meta:'18 °C · Despejado',img:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=85'},
+{id:2,cat:'camaras',label:'📹 Cámara pública',city:'París',country:'Francia',title:'La Torre Eiffel y sus avenidas',text:'Un punto emblemático para asomarse a París sin salir de casa.',meta:'14 °C · Brisa suave',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85'},
+{id:3,cat:'camaras',label:'📹 Cámara pública',city:'Tokio',country:'Japón',title:'Luces de Tokio',text:'Energía urbana, cruces famosos y el ritmo nocturno de la capital japonesa.',meta:'21 °C · Nublado',img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=85'},
+{id:4,cat:'clima',label:'🛰️ Clima satelital',city:'Miami',country:'Estados Unidos',title:'Nubes sobre el Atlántico',text:'Visualización meteorológica general de sistemas nubosos y corrientes.',meta:'29 °C · Humedad 74 %',img:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85'},
+{id:5,cat:'clima',label:'🛰️ Clima satelital',city:'Ciudad de México',country:'México',title:'Frente de nubes sobre el centro',text:'Seguimiento general de nubosidad para planear el día con anticipación.',meta:'22 °C · Lluvia ligera',img:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1200&q=85'},
+{id:6,cat:'clima',label:'🛰️ Clima satelital',city:'Madrid',country:'España',title:'Europa desde la órbita',text:'Panorama satelital amplio: presión, nubosidad y evolución del tiempo.',meta:'25 °C · Soleado',img:'https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&w=1200&q=85'},
+{id:7,cat:'noticias',label:'☀️ Noticia positiva',city:'Bogotá',country:'Colombia',title:'Huertos urbanos que unen barrios',text:'Vecinos convierten espacios olvidados en jardines, alimentos y comunidad.',meta:'Comunidad · Hoy',img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=85'},
+{id:8,cat:'noticias',label:'☀️ Noticia positiva',city:'San José',country:'Costa Rica',title:'Más bosque, más futuro',text:'Iniciativas locales impulsan la reforestación y protegen la biodiversidad.',meta:'Ambiente · Hoy',img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85'},
+{id:9,cat:'noticias',label:'☀️ Noticia positiva',city:'Londres',country:'Reino Unido',title:'Voluntarios que iluminan la ciudad',text:'Redes de apoyo vecinal acompañan a personas mayores y fortalecen barrios.',meta:'Sociedad · Hoy',img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=85'},
+{id:10,cat:'camaras',label:'📹 Cámara pública',city:'Sídney',country:'Australia',title:'Bahía y ópera al amanecer',text:'Una postal pública para empezar el día mirando el puerto de Sídney.',meta:'24 °C · Soleado',img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=85'},
+{id:11,cat:'clima',label:'🛰️ Clima satelital',city:'Reikiavik',country:'Islandia',title:'Cielo polar y auroras',text:'Condiciones generales del cielo ártico y probabilidad de auroras boreales.',meta:'3 °C · Cielo claro',img:'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=85'},
+{id:12,cat:'noticias',label:'☀️ Noticia positiva',city:'Toronto',country:'Canadá',title:'Jóvenes que crean soluciones',text:'Estudiantes presentan ideas para ciudades más verdes, accesibles y humanas.',meta:'Innovación · Hoy',img:'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1200&q=85'}];
+const CATS=[['todo','✨ Todo'],['camaras','📹 Cámaras públicas'],['clima','🛰️ Clima satelital'],['noticias','☀️ Noticias positivas'],['favoritos','★ Favoritos']];
+let cat='todo',favs=new Set(JSON.parse(localStorage.getItem('pulso-favs')||'[]'));
+const $=s=>document.querySelector(s),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$('#chips').innerHTML=CATS.map(([k,v])=>`<button class="chip ${k===cat?'active':''}" data-cat="${k}">${v}</button>`).join('');
+$('#quick').innerHTML=['Nueva York','París','Tokio','México','España','Costa Rica'].map(x=>`<button data-q="${x}">${x}</button>`).join('');
+function render(){
+ const q=norm($('#q').value.trim());
+ const rows=DATA.filter(d=>(cat==='todo'||d.cat===cat||(cat==='favoritos'&&favs.has(d.id)))&&(!q||norm(d.city+' '+d.country+' '+d.title).includes(q)));
+ $('#grid').innerHTML=rows.map(d=>`<article class="card"><div class="media" data-open="${d.id}"><img src="${d.img}" alt="${d.city}, ${d.country}" loading="lazy"><span class="badge">● ${d.label}</span><button class="fav ${favs.has(d.id)?'on':''}" data-fav="${d.id}" aria-label="Guardar en favoritos">${favs.has(d.id)?'★':'☆'}</button></div><div class="body"><div class="place">${d.city} · ${d.country}</div><h3>${d.title}</h3><p>${d.text}</p><div class="meta"><span><b>${d.meta}</b></span><span>Actualizado ahora</span></div></div></article>`).join('');
+ $('#count').textContent=rows.length+' resultado'+(rows.length===1?'':'s')+' · '+favs.size+' favorito'+(favs.size===1?'':'s');
+ $('#empty').classList.toggle('show',!rows.length);
+ document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+}
+document.addEventListener('click',e=>{
+ const chip=e.target.closest('[data-cat]'),quick=e.target.closest('[data-q]'),fav=e.target.closest('[data-fav]'),open=e.target.closest('[data-open]');
+ if(chip){cat=chip.dataset.cat;render()}
+ if(quick){$('#q').value=quick.dataset.q;render();document.querySelector('main').scrollIntoView({behavior:'smooth'})}
+ if(fav){e.stopPropagation();const id=+fav.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('pulso-favs',JSON.stringify([...favs]));render()}
+ else if(open){const d=DATA.find(x=>x.id===+open.dataset.open);$('#mimg').src=d.img;$('#mplace').textContent=d.city+' · '+d.country+' · '+d.label;$('#mtitle').textContent=d.title;$('#mtext').textContent=d.text+' Fuente de demostración: en producción se enlazaría únicamente a una fuente pública autorizada.';$('#mmeta').innerHTML='<strong>'+d.meta+'</strong> · Actualizado ahora';$('#modal').showModal()}
+});
+$('#q').addEventListener('input',render);
+$('#go').onclick=()=>{render();document.querySelector('main').scrollIntoView({behavior:'smooth'})};
+$('#close').onclick=()=>$('#modal').close();
+function tick(){$('#clock').textContent='En vivo · '+new Date().toLocaleString('es-419',{weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+$('#year').textContent=new Date().getFullYear();tick();setInterval(tick,1000);render();
+</script>
+</body>
+</html>
