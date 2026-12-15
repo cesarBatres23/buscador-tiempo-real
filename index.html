@@ -1,77 +1,180 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-419">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulso Global — Buscador en tiempo real</title>
-<meta name="description" content="Prototipo: ciudades, cámaras públicas, clima satelital, noticias positivas y favoritos.">
+<title>Vista Global+ — El mundo en vivo, en una sola vista</title>
+<meta name="description" content="Vista Global+: buscador en tiempo real de ciudades, cámaras públicas, clima satelital y noticias positivas. Plan Normal gratis y plan Plus pagado.">
+<meta name="theme-color" content="#070b14">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b14;color:#f4f7fb}
-a{color:inherit}.hero{min-height:620px;padding:28px clamp(20px,5vw,72px) 54px;background:linear-gradient(180deg,rgba(4,8,18,.35),rgba(7,11,20,.96) 88%),url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=2000&q=85') center/cover}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:900;letter-spacing:.14em}.brand span{color:#35e0c2}.pill{border:1px solid #ffffff33;background:#ffffff14;backdrop-filter:blur(12px);padding:9px 14px;border-radius:999px;font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d6d;margin-right:7px;box-shadow:0 0 0 0 #ff4d6d88;animation:p 1.8s infinite}@keyframes p{70%{box-shadow:0 0 0 9px transparent}}
-h1{font-size:clamp(44px,7vw,92px);line-height:.96;max-width:900px;margin:92px 0 18px;letter-spacing:-.045em}h1 em{font-style:normal;color:#35e0c2}.lead{font-size:clamp(17px,2vw,22px);color:#dbe7f5;max-width:720px;line-height:1.55}
-.search{margin-top:34px;max-width:900px;display:flex;gap:10px;background:#ffffff12;border:1px solid #ffffff2e;backdrop-filter:blur(18px);padding:10px;border-radius:22px;box-shadow:0 24px 70px #0008}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font-size:18px;padding:12px}.search input::placeholder{color:#c6d3e3}.search button,.chip{border:0;cursor:pointer;font-weight:800}.search button{background:#35e0c2;color:#04231d;border-radius:15px;padding:0 24px;font-size:16px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.quick button{background:#0b1424aa;color:#dbe7f5;border:1px solid #ffffff2b;border-radius:999px;padding:8px 12px;cursor:pointer}
-main{padding:8px clamp(20px,5vw,72px) 70px;max-width:1500px;margin:auto}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 24px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{padding:12px 17px;border-radius:999px;background:#121c2e;color:#cbd8e8;border:1px solid #ffffff1c}.chip.active{background:#f4f7fb;color:#0a1220}.count{color:#9fb0c5}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}.card{background:#0e1728;border:1px solid #ffffff14;border-radius:26px;overflow:hidden;box-shadow:0 18px 45px #0006;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#35e0c266}.media{position:relative;height:220px;cursor:pointer}.media img{width:100%;height:100%;object-fit:cover;display:block}.badge{position:absolute;left:14px;top:14px;background:#07101ed9;border:1px solid #ffffff2e;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.08em}.fav{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:#07101ed9;color:white;font-size:20px;cursor:pointer}.fav.on{color:#ffd166}.body{padding:20px}.place{color:#35e0c2;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.card h3{font-size:23px;margin:8px 0}.card p{color:#aebdd0;line-height:1.55;margin:0}.meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#dce8f6;font-size:14px}.meta b{color:white}
-.note{margin-top:34px;background:linear-gradient(135deg,#10233b,#0b2c2a);border:1px solid #35e0c244;border-radius:26px;padding:26px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}.note p{color:#b9c9dc;line-height:1.65}.empty{display:none;text-align:center;padding:70px 20px;color:#aebdd0}.empty.show{display:block}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#070b14;color:#f4f7fb}a{color:inherit;text-decoration:none}button{font:inherit}
+.hero{min-height:680px;padding:26px clamp(20px,5vw,72px) 58px;background:linear-gradient(180deg,rgba(4,8,18,.30),rgba(7,11,20,.97) 90%),url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=2000&q=85') center/cover}
+nav{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:950;letter-spacing:.13em;font-size:19px}.brand span{background:linear-gradient(90deg,#35e0c2,#7dd3fc,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}.links{display:flex;gap:22px;color:#dbe7f5;font-weight:700}.links a:hover{color:#35e0c2}.navright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid #ffffff33;background:#ffffff14;backdrop-filter:blur(12px);padding:9px 14px;border-radius:999px;font-size:13px}.planbadge{background:linear-gradient(90deg,#35e0c2,#38bdf8);color:#03211c;font-weight:950;border:0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d6d;margin-right:7px;box-shadow:0 0 0 0 #ff4d6d88;animation:p 1.8s infinite}@keyframes p{70%{box-shadow:0 0 0 9px transparent}}
+.eyebrow{margin-top:76px;display:inline-block;padding:8px 13px;border:1px solid #35e0c266;border-radius:999px;color:#a7f3ea;background:#04231d99;font-weight:900;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(46px,7.4vw,96px);line-height:.96;max-width:980px;margin:22px 0 18px;letter-spacing:-.05em}h1 em{font-style:normal;background:linear-gradient(90deg,#35e0c2,#7dd3fc,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:clamp(17px,2vw,22px);color:#dbe7f5;max-width:760px;line-height:1.58}
+.search{margin-top:34px;max-width:920px;display:flex;gap:10px;background:#ffffff12;border:1px solid #ffffff2e;backdrop-filter:blur(18px);padding:10px;border-radius:22px;box-shadow:0 24px 70px #0008}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;font-size:18px;padding:12px}.search input::placeholder{color:#c6d3e3}.search button,.chip,.btn{border:0;cursor:pointer;font-weight:900}.search button{background:linear-gradient(90deg,#35e0c2,#38bdf8);color:#03211c;border-radius:15px;padding:0 26px;font-size:16px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.quick button{background:#0b1424aa;color:#dbe7f5;border:1px solid #ffffff2b;border-radius:999px;padding:8px 12px;cursor:pointer}.quick button:hover{border-color:#35e0c2;color:white}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}.stat{min-width:150px;background:#0b1424b8;border:1px solid #ffffff22;border-radius:18px;padding:16px 18px;backdrop-filter:blur(12px)}.stat b{display:block;font-size:26px}.stat span{color:#aebdd0;font-size:13px}
+main{padding:10px clamp(20px,5vw,72px) 74px;max-width:1500px;margin:auto}section{scroll-margin-top:24px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 24px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{padding:12px 17px;border-radius:999px;background:#121c2e;color:#cbd8e8;border:1px solid #ffffff1c}.chip.active{background:#f4f7fb;color:#0a1220}.count{color:#9fb0c5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}.card{background:#0e1728;border:1px solid #ffffff14;border-radius:26px;overflow:hidden;box-shadow:0 18px 45px #0006;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#35e0c266}.media{position:relative;height:220px;cursor:pointer}.media img{width:100%;height:100%;object-fit:cover;display:block}.badge,.plusbadge{position:absolute;top:14px;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:950;letter-spacing:.06em}.badge{left:14px;background:#07101ed9;border:1px solid #ffffff2e}.plusbadge{left:14px;top:52px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:white}.fav{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff33;background:#07101ed9;color:white;font-size:20px;cursor:pointer;z-index:2}.fav.on{color:#ffd166}.lock{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent,#020617cc);color:white;font-weight:950;text-align:center;padding:20px}.body{padding:20px}.place{color:#35e0c2;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.card h3{font-size:23px;margin:8px 0}.card p{color:#aebdd0;line-height:1.55;margin:0}.meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#dce8f6;font-size:14px}
+.sectionhead{max-width:820px;margin:74px 0 26px}.kicker{color:#35e0c2;font-weight:950;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.sectionhead h2{font-size:clamp(32px,4.5vw,54px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.035em}.sectionhead p{color:#aebdd0;font-size:18px;line-height:1.6}
+.features,.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature,.price{background:linear-gradient(160deg,#101c31,#0b1322);border:1px solid #ffffff18;border-radius:26px;padding:26px}.feature .icon{font-size:34px}.feature h3{font-size:22px;margin:14px 0 8px}.feature p,.price p{color:#aebdd0;line-height:1.6}
+.plans{grid-template-columns:1fr 1fr;align-items:stretch}.price{position:relative;display:flex;flex-direction:column}.price.plus{border-color:#ec489988;background:linear-gradient(160deg,#1b1230,#0b2c2a);box-shadow:0 24px 70px #ec489922}.tag{position:absolute;right:22px;top:22px;background:linear-gradient(90deg,#f59e0b,#ec4899);padding:7px 11px;border-radius:999px;font-weight:950;font-size:12px}.price h3{font-size:28px;margin:0}.amount{font-size:56px;font-weight:950;letter-spacing:-.04em;margin:18px 0 2px}.amount small{font-size:16px;color:#aebdd0;letter-spacing:0}.price ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;color:#dbe7f5}.price li::before{content:"✓ ";color:#35e0c2;font-weight:950}.price li.off{color:#71839b}.price li.off::before{content:"— ";color:#71839b}.btn{margin-top:auto;border-radius:16px;padding:16px 20px;background:#f4f7fb;color:#0a1220}.btn.primary{background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);color:white}.btn:disabled{opacity:.65;cursor:default}
+.billing{display:inline-flex;background:#121c2e;border:1px solid #ffffff22;border-radius:999px;padding:5px;margin:0 0 22px}.billing button{border:0;background:transparent;color:#cbd8e8;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:900}.billing button.active{background:white;color:#0a1220}.save{color:#35e0c2;font-weight:900}
+.compare{width:100%;border-collapse:collapse;overflow:hidden;border-radius:22px;background:#0e1728;border:1px solid #ffffff18;margin-top:24px}.compare th,.compare td{padding:16px 18px;text-align:left;border-bottom:1px solid #ffffff12}.compare th{font-size:17px}.compare td{color:#cbd8e8}.compare tr:last-child td{border-bottom:0}
+.note{margin-top:34px;background:linear-gradient(135deg,#10233b,#0b2c2a);border:1px solid #35e0c244;border-radius:26px;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}.note p{color:#b9c9dc;line-height:1.65}.empty{display:none;text-align:center;padding:70px 20px;color:#aebdd0}.empty.show{display:block}
+details{background:#0e1728;border:1px solid #ffffff16;border-radius:18px;padding:18px 20px;margin:12px 0}summary{cursor:pointer;font-weight:900}details p{color:#aebdd0;line-height:1.6}
+.cta{margin-top:54px;text-align:center;padding:52px 24px;border-radius:30px;background:linear-gradient(135deg,#063b34,#172554 55%,#581c87);border:1px solid #ffffff2b}.cta h2{font-size:clamp(30px,4vw,48px);margin:0 0 12px}.cta p{color:#dbe7f5}.cta a{display:inline-block;margin-top:16px;background:white;color:#0a1220;font-weight:950;padding:15px 24px;border-radius:999px}
 dialog{border:0;border-radius:28px;padding:0;max-width:min(920px,92vw);background:#0e1728;color:white;overflow:hidden}dialog::backdrop{background:#02050acc;backdrop-filter:blur(8px)}dialog img{width:100%;height:min(52vh,480px);object-fit:cover}.modal{padding:26px}.close{float:right;background:#ffffff18;color:white;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}
-footer{color:#8296ad;text-align:center;padding:0 20px 42px}@media(max-width:700px){.hero{min-height:auto}h1{margin-top:58px}.search{flex-direction:column}.search button{padding:14px}.note{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#f4f7fb;color:#0a1220;font-weight:900;padding:15px 20px;border-radius:999px;box-shadow:0 20px 50px #0009;transition:.35s;z-index:20;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+footer{color:#8296ad;text-align:center;padding:0 20px 42px}
+@media(max-width:900px){.features{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:700px){.hero{min-height:auto;padding-bottom:42px}.eyebrow{margin-top:44px}.search{flex-direction:column}.search button{padding:14px}.note{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.compare th,.compare td{padding:13px 10px;font-size:14px}.amount{font-size:46px}}
 </style>
 </head>
 <body>
 <header class="hero">
-<nav><div class="brand">PULSO<span>GLOBAL</span></div><div class="pill"><span class="dot"></span><span id="clock">En vivo</span></div></nav>
-<h1>Explora el mundo, <em>en este momento.</em></h1>
-<p class="lead">Busca por ciudad o país y descubre cámaras públicas, clima satelital y noticias positivas en una sola experiencia.</p>
+<nav>
+<a class="brand" href="#inicio">VISTA <span>GLOBAL+</span></a>
+<div class="links"><a href="#explorar">Explorar</a><a href="#ventajas">Ventajas</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
+<div class="navright"><span class="pill planbadge" id="planBadge">Plan Normal</span><span class="pill"><span class="dot"></span><span id="clock">En vivo</span></span></div>
+</nav>
+<div id="inicio"><span class="eyebrow">🌍 Buscador en tiempo real</span>
+<h1>El mundo en vivo, <em>en una sola vista.</em></h1>
+<p class="lead">Busca una ciudad o país y descubre cámaras públicas, clima satelital y noticias positivas. Empieza gratis con el plan Normal y desbloquea más con <strong>Vista Global+</strong>.</p>
 <div class="search"><input id="q" type="search" placeholder="Busca una ciudad o país… Ej.: París, México, Japón" aria-label="Buscar por ciudad o país"><button id="go">Buscar</button></div>
 <div class="quick" id="quick"></div>
+<div class="stats"><div class="stat"><b>12</b><span>vistas de demostración</span></div><div class="stat"><b>3</b><span>categorías en vivo</span></div><div class="stat"><b>2</b><span>planes: Normal y Plus</span></div><div class="stat"><b>24/7</b><span>el planeta, siempre despierto</span></div></div></div>
 </header>
 <main>
+<section id="explorar">
 <div class="toolbar"><div class="chips" id="chips"></div><div class="count" id="count"></div></div>
-<section class="grid" id="grid"></section>
+<div class="grid" id="grid"></div>
 <div class="empty" id="empty"><h2>Sin resultados todavía</h2><p>Prueba con otra ciudad, país o categoría. Si buscas favoritos, marca la estrella de una tarjeta.</p></div>
+</section>
+
+<section id="ventajas">
+<div class="sectionhead"><span class="kicker">Por qué Vista Global+</span><h2>Una ventana amable al planeta</h2><p>No es solo buscar: es asomarte a lugares reales, entender el clima y terminar el día con buenas noticias.</p></div>
+<div class="features">
+<article class="feature"><div class="icon">📹</div><h3>Ciudades en directo</h3><p>Vistas públicas de lugares emblemáticos para sentir el ritmo de cada ciudad, sin cámaras privadas ni seguimiento de personas.</p></article>
+<article class="feature"><div class="icon">🛰️</div><h3>Clima desde la órbita</h3><p>Nubes, frentes y cielos polares en un vistazo satelital sencillo, pensado para planear tu día y viajar mejor.</p></article>
+<article class="feature"><div class="icon">☀️</div><h3>Noticias que suman</h3><p>Historias positivas de comunidades, ambiente e innovación para equilibrar el ruido diario con esperanza verificable.</p></article>
+</div>
+</section>
+
+<section id="planes">
+<div class="sectionhead"><span class="kicker">Planes</span><h2>Empieza gratis. Crece a Plus cuando quieras.</h2><p>Precios de referencia para este prototipo. En esta demostración puedes cambiar de plan sin pagar y sin registrarte: no se realiza ningún cobro.</p></div>
+<div class="billing" role="group" aria-label="Periodo de facturación"><button id="billMonthly" class="active">Mensual</button><button id="billYearly">Anual <span class="save">ahorra 33 %</span></button></div>
+<div class="plans">
+<article class="price">
+<h3>Normal</h3><p>Para curiosos que quieren asomarse al mundo de vez en cuando.</p>
+<div class="amount">$0 <small>/ siempre</small></div>
+<ul><li>Búsqueda por ciudad y país</li><li>Cámaras públicas y clima básico</li><li>Noticias positivas del día</li><li>Hasta 3 favoritos</li><li class="off">Vistas exclusivas Plus</li><li class="off">Alertas de clima y auroras</li><li class="off">Listas personalizadas</li></ul>
+<button class="btn" data-plan="normal" id="btnNormal">Usar plan Normal</button>
+</article>
+<article class="price plus">
+<span class="tag">⭐ RECOMENDADO</span>
+<h3>Plus</h3><p>Para viajeros, soñadores y amantes del planeta que quieren verlo todo.</p>
+<div class="amount"><span id="plusPrice">$4.99</span> <small id="plusPeriod">/ mes</small></div>
+<p id="plusNote">Cancela cuando quieras. Precio de referencia del prototipo.</p>
+<ul><li>Todo lo del plan Normal</li><li>Favoritos ilimitados</li><li>Vistas exclusivas Plus desbloqueadas</li><li>Alertas de clima, tormentas y auroras</li><li>Listas personalizadas por viaje o tema</li><li>Historial y recomendaciones para ti</li><li>Experiencia sin anuncios</li></ul>
+<button class="btn primary" data-plan="plus" id="btnPlus">Probar Plus en la demo</button>
+</article>
+</div>
+<table class="compare" aria-label="Comparación de planes">
+<tr><th>Beneficio</th><th>Normal</th><th>Plus</th></tr>
+<tr><td>Buscar ciudades y países</td><td>✓ Incluido</td><td>✓ Incluido</td></tr>
+<tr><td>Favoritos</td><td>Hasta 3</td><td>Ilimitados</td></tr>
+<tr><td>Vistas exclusivas</td><td>—</td><td>✓ Desbloqueadas</td></tr>
+<tr><td>Alertas en tiempo real</td><td>—</td><td>✓ Clima y auroras</td></tr>
+<tr><td>Listas e historial</td><td>—</td><td>✓ Personalizados</td></tr>
+<tr><td>Precio de referencia</td><td>Gratis</td><td id="comparePrice">$4.99 / mes</td></tr>
+</table>
+</section>
+
 <section class="note"><div><h2>Diseñado para mirar el mundo con respeto</h2><p>Este prototipo usa imágenes y datos de demostración. La versión real solo conectaría cámaras públicas autorizadas y fuentes meteorológicas oficiales.</p></div><div><p><strong>✓</strong> Cámaras públicas y paisajes urbanos<br><strong>✓</strong> Clima satelital general<br><strong>✓</strong> Noticias positivas verificables</p><p><strong>✕</strong> Sin cámaras privadas<br><strong>✕</strong> Sin seguimiento de personas</p></div></section>
+
+<section id="preguntas">
+<div class="sectionhead"><span class="kicker">Preguntas frecuentes</span><h2>Antes de despegar</h2></div>
+<details><summary>¿El plan Normal es realmente gratis?</summary><p>Sí. En el concepto de Vista Global+, el plan Normal permite buscar, explorar categorías y guardar hasta 3 favoritos sin pagar.</p></details>
+<details><summary>¿Qué desbloquea el plan Plus?</summary><p>Favoritos ilimitados, vistas exclusivas, alertas, listas personalizadas, historial y una experiencia sin anuncios.</p></details>
+<details><summary>¿Esta página cobra dinero?</summary><p>No. Es un prototipo de presentación. El botón de Plus solo activa la experiencia en tu navegador para que puedas probarla.</p></details>
+<details><summary>¿Las cámaras son en vivo de verdad?</summary><p>Todavía no: son imágenes y datos de demostración. La versión real usaría únicamente fuentes públicas autorizadas.</p></details>
+</section>
+
+<section class="cta"><h2>Tu próxima vista favorita ya está ocurriendo.</h2><p>Busca una ciudad, guarda tus lugares y decide si Vista Global+ es para ti.</p><a href="#explorar">Explorar ahora →</a></section>
 </main>
-<footer>Pulso Global · Prototipo para presentación · <span id="year"></span></footer>
+<footer>Vista Global+ · Prototipo para presentación · <span id="year"></span></footer>
 <dialog id="modal"><img id="mimg" alt=""><div class="modal"><button class="close" id="close" aria-label="Cerrar">×</button><div class="place" id="mplace"></div><h2 id="mtitle"></h2><p id="mtext" style="color:#aebdd0;line-height:1.65"></p><p id="mmeta"></p></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 <script>
 const DATA=[
-{id:1,cat:'camaras',label:'📹 Cámara pública',city:'Nueva York',country:'Estados Unidos',title:'Manhattan al caer la tarde',text:'Vista urbana pública de demostración para seguir el pulso de la ciudad.',meta:'18 °C · Despejado',img:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=85'},
+{id:1,cat:'camaras',label:'📹 Cámara pública',city:'Nueva York',country:'Estados Unidos',title:'Manhattan al caer la tarde',text:'Vista urbana pública de demostración para seguir el ritmo de la ciudad.',meta:'18 °C · Despejado',img:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1200&q=85'},
 {id:2,cat:'camaras',label:'📹 Cámara pública',city:'París',country:'Francia',title:'La Torre Eiffel y sus avenidas',text:'Un punto emblemático para asomarse a París sin salir de casa.',meta:'14 °C · Brisa suave',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85'},
-{id:3,cat:'camaras',label:'📹 Cámara pública',city:'Tokio',country:'Japón',title:'Luces de Tokio',text:'Energía urbana, cruces famosos y el ritmo nocturno de la capital japonesa.',meta:'21 °C · Nublado',img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=85'},
+{id:3,cat:'camaras',label:'📹 Cámara pública',plus:true,city:'Tokio',country:'Japón',title:'Luces de Tokio',text:'Energía urbana, cruces famosos y el ritmo nocturno de la capital japonesa.',meta:'21 °C · Nublado',img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=85'},
 {id:4,cat:'clima',label:'🛰️ Clima satelital',city:'Miami',country:'Estados Unidos',title:'Nubes sobre el Atlántico',text:'Visualización meteorológica general de sistemas nubosos y corrientes.',meta:'29 °C · Humedad 74 %',img:'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85'},
 {id:5,cat:'clima',label:'🛰️ Clima satelital',city:'Ciudad de México',country:'México',title:'Frente de nubes sobre el centro',text:'Seguimiento general de nubosidad para planear el día con anticipación.',meta:'22 °C · Lluvia ligera',img:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1200&q=85'},
-{id:6,cat:'clima',label:'🛰️ Clima satelital',city:'Madrid',country:'España',title:'Europa desde la órbita',text:'Panorama satelital amplio: presión, nubosidad y evolución del tiempo.',meta:'25 °C · Soleado',img:'https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&w=1200&q=85'},
+{id:6,cat:'clima',label:'🛰️ Clima satelital',plus:true,city:'Madrid',country:'España',title:'Europa desde la órbita',text:'Panorama satelital amplio: presión, nubosidad y evolución del tiempo.',meta:'25 °C · Soleado',img:'https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&w=1200&q=85'},
 {id:7,cat:'noticias',label:'☀️ Noticia positiva',city:'Bogotá',country:'Colombia',title:'Huertos urbanos que unen barrios',text:'Vecinos convierten espacios olvidados en jardines, alimentos y comunidad.',meta:'Comunidad · Hoy',img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=85'},
 {id:8,cat:'noticias',label:'☀️ Noticia positiva',city:'San José',country:'Costa Rica',title:'Más bosque, más futuro',text:'Iniciativas locales impulsan la reforestación y protegen la biodiversidad.',meta:'Ambiente · Hoy',img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=85'},
 {id:9,cat:'noticias',label:'☀️ Noticia positiva',city:'Londres',country:'Reino Unido',title:'Voluntarios que iluminan la ciudad',text:'Redes de apoyo vecinal acompañan a personas mayores y fortalecen barrios.',meta:'Sociedad · Hoy',img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=85'},
-{id:10,cat:'camaras',label:'📹 Cámara pública',city:'Sídney',country:'Australia',title:'Bahía y ópera al amanecer',text:'Una postal pública para empezar el día mirando el puerto de Sídney.',meta:'24 °C · Soleado',img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=85'},
-{id:11,cat:'clima',label:'🛰️ Clima satelital',city:'Reikiavik',country:'Islandia',title:'Cielo polar y auroras',text:'Condiciones generales del cielo ártico y probabilidad de auroras boreales.',meta:'3 °C · Cielo claro',img:'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=85'},
+{id:10,cat:'camaras',label:'📹 Cámara pública',plus:true,city:'Sídney',country:'Australia',title:'Bahía y ópera al amanecer',text:'Una postal pública para empezar el día mirando el puerto de Sídney.',meta:'24 °C · Soleado',img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=85'},
+{id:11,cat:'clima',label:'🛰️ Clima satelital',plus:true,city:'Reikiavik',country:'Islandia',title:'Cielo polar y auroras',text:'Condiciones generales del cielo ártico y probabilidad de auroras boreales.',meta:'3 °C · Cielo claro',img:'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=85'},
 {id:12,cat:'noticias',label:'☀️ Noticia positiva',city:'Toronto',country:'Canadá',title:'Jóvenes que crean soluciones',text:'Estudiantes presentan ideas para ciudades más verdes, accesibles y humanas.',meta:'Innovación · Hoy',img:'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1200&q=85'}];
 const CATS=[['todo','✨ Todo'],['camaras','📹 Cámaras públicas'],['clima','🛰️ Clima satelital'],['noticias','☀️ Noticias positivas'],['favoritos','★ Favoritos']];
-let cat='todo',favs=new Set(JSON.parse(localStorage.getItem('pulso-favs')||'[]'));
 const $=s=>document.querySelector(s),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-$('#chips').innerHTML=CATS.map(([k,v])=>`<button class="chip ${k===cat?'active':''}" data-cat="${k}">${v}</button>`).join('');
+let cat='todo',plan=localStorage.getItem('vista-plan')||'normal';
+let favs=new Set(JSON.parse(localStorage.getItem('vista-favs')||localStorage.getItem('pulso-favs')||'[]'));
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3600)}
+function saveFavs(){localStorage.setItem('vista-favs',JSON.stringify([...favs]))}
+function locked(d){return d.plus&&plan!=='plus'}
+$('#chips').innerHTML=CATS.map(([k,v])=>`<button class="chip" data-cat="${k}">${v}</button>`).join('');
 $('#quick').innerHTML=['Nueva York','París','Tokio','México','España','Costa Rica'].map(x=>`<button data-q="${x}">${x}</button>`).join('');
 function render(){
  const q=norm($('#q').value.trim());
- const rows=DATA.filter(d=>(cat==='todo'||d.cat===cat||(cat==='favoritos'&&favs.has(d.id)))&&(!q||norm(d.city+' '+d.country+' '+d.title).includes(q)));
- $('#grid').innerHTML=rows.map(d=>`<article class="card"><div class="media" data-open="${d.id}"><img src="${d.img}" alt="${d.city}, ${d.country}" loading="lazy"><span class="badge">● ${d.label}</span><button class="fav ${favs.has(d.id)?'on':''}" data-fav="${d.id}" aria-label="Guardar en favoritos">${favs.has(d.id)?'★':'☆'}</button></div><div class="body"><div class="place">${d.city} · ${d.country}</div><h3>${d.title}</h3><p>${d.text}</p><div class="meta"><span><b>${d.meta}</b></span><span>Actualizado ahora</span></div></div></article>`).join('');
- $('#count').textContent=rows.length+' resultado'+(rows.length===1?'':'s')+' · '+favs.size+' favorito'+(favs.size===1?'':'s');
+ const rows=DATA.filter(d=>(cat==='todo'||d.cat===cat||(cat==='favoritos'&&favs.has(d.id)))&&(!q||norm(d.city+' '+d.country+' '+d.title+' '+d.label).includes(q)));
+ $('#grid').innerHTML=rows.map(d=>`<article class="card"><div class="media" data-open="${d.id}"><img src="${d.img}" alt="${d.city}, ${d.country}" loading="lazy"><span class="badge">● ${d.label}</span>${d.plus?'<span class="plusbadge">⭐ PLUS</span>':''}<button class="fav ${favs.has(d.id)?'on':''}" data-fav="${d.id}" aria-label="Guardar en favoritos">${favs.has(d.id)?'★':'☆'}</button>${locked(d)?'<div class="lock">🔒 Vista exclusiva Plus<br><small>Toca para ver los planes</small></div>':''}</div><div class="body"><div class="place">${d.city} · ${d.country}</div><h3>${d.title}</h3><p>${d.text}</p><div class="meta"><span><b>${d.meta}</b></span><span>Actualizado ahora</span></div></div></article>`).join('');
+ $('#count').textContent=rows.length+' resultado'+(rows.length===1?'':'s')+' · '+favs.size+' favorito'+(favs.size===1?'':'s')+(plan==='plus'?' · Plus activo':' · Normal: máx. 3 favoritos');
  $('#empty').classList.toggle('show',!rows.length);
  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+ $('#planBadge').textContent=plan==='plus'?'⭐ Plan Plus (demo)':'Plan Normal';
+ $('#btnNormal').textContent=plan==='normal'?'✓ Plan Normal activo':'Usar plan Normal';
+ $('#btnPlus').textContent=plan==='plus'?'✓ Plus activo en la demo':'Probar Plus en la demo';
+}
+function setPlan(next){
+ plan=next;localStorage.setItem('vista-plan',plan);render();
+ toast(plan==='plus'?'⭐ Plus activado en modo demostración. No se realizó ningún cobro.':'Plan Normal activado. Puedes explorar gratis.');
+ document.querySelector('#explorar').scrollIntoView({behavior:'smooth'});
+}
+function setBilling(yearly){
+ $('#billMonthly').classList.toggle('active',!yearly);$('#billYearly').classList.toggle('active',yearly);
+ $('#plusPrice').textContent=yearly?'$39.99':'$4.99';$('#plusPeriod').textContent=yearly?'/ año':'/ mes';
+ $('#plusNote').textContent=yearly?'Equivale a $3.33 al mes. Precio de referencia del prototipo.':'Cancela cuando quieras. Precio de referencia del prototipo.';
+ $('#comparePrice').textContent=yearly?'$39.99 / año':'$4.99 / mes';
 }
 document.addEventListener('click',e=>{
- const chip=e.target.closest('[data-cat]'),quick=e.target.closest('[data-q]'),fav=e.target.closest('[data-fav]'),open=e.target.closest('[data-open]');
- if(chip){cat=chip.dataset.cat;render()}
- if(quick){$('#q').value=quick.dataset.q;render();document.querySelector('main').scrollIntoView({behavior:'smooth'})}
- if(fav){e.stopPropagation();const id=+fav.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem('pulso-favs',JSON.stringify([...favs]));render()}
- else if(open){const d=DATA.find(x=>x.id===+open.dataset.open);$('#mimg').src=d.img;$('#mplace').textContent=d.city+' · '+d.country+' · '+d.label;$('#mtitle').textContent=d.title;$('#mtext').textContent=d.text+' Fuente de demostración: en producción se enlazaría únicamente a una fuente pública autorizada.';$('#mmeta').innerHTML='<strong>'+d.meta+'</strong> · Actualizado ahora';$('#modal').showModal()}
+ const chip=e.target.closest('[data-cat]'),quick=e.target.closest('[data-q]'),fav=e.target.closest('[data-fav]'),open=e.target.closest('[data-open]'),planBtn=e.target.closest('[data-plan]');
+ if(planBtn){setPlan(planBtn.dataset.plan);return}
+ if(chip){cat=chip.dataset.cat;render();return}
+ if(quick){$('#q').value=quick.dataset.q;render();document.querySelector('#explorar').scrollIntoView({behavior:'smooth'});return}
+ if(fav){
+  e.stopPropagation();const id=+fav.dataset.fav,d=DATA.find(x=>x.id===id);
+  if(locked(d)){toast('🔒 Esta vista es exclusiva de Plus. Activa la demo Plus para guardarla.');document.querySelector('#planes').scrollIntoView({behavior:'smooth'});return}
+  if(favs.has(id)){favs.delete(id)}else if(plan!=='plus'&&favs.size>=3){toast('⭐ Llegaste a 3 favoritos en Normal. Plus permite favoritos ilimitados.');document.querySelector('#planes').scrollIntoView({behavior:'smooth'});return}else{favs.add(id)}
+  saveFavs();render();return;
+ }
+ if(open){
+  const d=DATA.find(x=>x.id===+open.dataset.open);
+  if(locked(d)){toast('🔒 Vista exclusiva Plus: Tokio, órbita, Sídney y auroras se desbloquean con Plus.');document.querySelector('#planes').scrollIntoView({behavior:'smooth'});return}
+  $('#mimg').src=d.img;$('#mimg').alt=d.city+', '+d.country;$('#mplace').textContent=d.city+' · '+d.country+' · '+d.label+(d.plus?' · Plus':'');$('#mtitle').textContent=d.title;$('#mtext').textContent=d.text+' Fuente de demostración: en producción se enlazaría únicamente a una fuente pública autorizada.';$('#mmeta').innerHTML='<strong>'+d.meta+'</strong> · Actualizado ahora';$('#modal').showModal();
+ }
 });
 $('#q').addEventListener('input',render);
-$('#go').onclick=()=>{render();document.querySelector('main').scrollIntoView({behavior:'smooth'})};
+$('#go').onclick=()=>{render();document.querySelector('#explorar').scrollIntoView({behavior:'smooth'})};
 $('#close').onclick=()=>$('#modal').close();
+$('#billMonthly').onclick=()=>setBilling(false);
+$('#billYearly').onclick=()=>setBilling(true);
 function tick(){$('#clock').textContent='En vivo · '+new Date().toLocaleString('es-419',{weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 $('#year').textContent=new Date().getFullYear();tick();setInterval(tick,1000);render();
 </script>
